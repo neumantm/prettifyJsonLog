@@ -108,8 +108,10 @@ def main():
             data = json.loads(line)
         except:
             print(f"Failed to load line as json: {line}")
-            continue
-        print_entry(data)
+        else:
+            print_entry(data)
+        # A pager should receive this entry even if the next one is hours away.
+        sys.stdout.flush()
 
 
 if __name__ == "__main__":
